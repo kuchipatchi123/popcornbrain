@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+:root {
+  --neon-pink: #FF2D78;
+  --neon-yellow: #FFE600;
+  --dark-bg: #080808;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: #080808;
+  color: white;
+  font-family: 'Noto Sans KR', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* PWA full-screen feel */
+body {
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+}
+
+/* Neon text glow */
+.neon-pink-text {
+  color: #FF2D78;
+  text-shadow: 0 0 10px #FF2D78, 0 0 20px #FF2D78, 0 0 40px #FF2D7888;
+}
+
+.neon-yellow-text {
+  color: #FFE600;
+  text-shadow: 0 0 10px #FFE600, 0 0 20px #FFE600, 0 0 40px #FFE60088;
+}
+
+/* Neon borders */
+.neon-pink-border {
+  border: 1px solid #FF2D78;
+  box-shadow: 0 0 10px #FF2D7844, inset 0 0 10px #FF2D7811;
+}
+
+.neon-yellow-border {
+  border: 1px solid #FFE600;
+  box-shadow: 0 0 10px #FFE60044, inset 0 0 10px #FFE60011;
+}
+
+/* Glitch effect overlay */
+.glitch-overlay::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #FF2D78;
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+  transform: translate(-2px, 0);
+  opacity: 0.7;
+}
+
+.glitch-overlay::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #FFE600;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  transform: translate(2px, 0);
+  opacity: 0.7;
+}
+
+/* Scanline effect */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Progress bar glow */
+.progress-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: #1A1A1A;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% { left: 200%; }
+}
+
+/* Upload dropzone */
+.dropzone-active {
+  border-color: #FF2D78 !important;
+  box-shadow: 0 0 30px #FF2D7866;
+  transform: scale(1.02);
+}
+
+/* Button hover effects */
+.btn-neon-pink {
+  background: linear-gradient(135deg, #FF2D78, #FF6B6B);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon-pink::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+  transform: scale(0);
+  transition: transform 0.4s ease;
+}
+
+.btn-neon-pink:active::before {
+  transform: scale(1);
+}
+
+.btn-neon-pink:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 20px #FF2D78;
+}
+
+/* Ticker tape */
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.ticker-text {
+  animation: ticker 12s linear infinite;
+  white-space: nowrap;
+}
+
+/* Score ring */
+.score-ring {
+  position: relative;
+}
+
+.score-ring svg {
+  transform: rotate(-90deg);
+}
+
+/* Emoji brain animations */
+.brain-explode {
+  display: inline-block;
+  font-size: 80px;
+  filter: drop-shadow(0 0 20px #FF2D78);
+}
+
+/* Screen transition */
+.screen-enter {
+  animation: screenEnter 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Safe area for notch/dynamic island */
+.safe-top {
+  padding-top: max(16px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF2D78;
+  border-radius: 3px;
+}

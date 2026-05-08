@@ -1,0 +1,22 @@
+{
+  "name": "팝콘 브레인 지수 테스트",
+  "short_name": "팝콘브레인",
+  "description": "당신의 뇌는 튀겨지는 중인가요?",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#FF2D78",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
